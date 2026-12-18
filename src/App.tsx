@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, Clock, FileJson, Utensils } from 'lucide-react';
 import { LedgerBridgeView } from './components/LedgerBridgeView';
+import { OfflineIndicator, PWAInstallBanner } from './components/PWAInstallUI';
 import { RefeedElectrolyteView } from './components/RefeedElectrolyteView';
 import { SyncGuideView } from './components/SyncGuideView';
 import { TimerView } from './components/TimerView';
@@ -354,6 +355,7 @@ export default function App() {
 
       {/* Main Content Workspace */}
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 md:py-8">
+        <PWAInstallBanner />
         {activeTab === 'timer' && (
           <TimerView
             activeSession={activeSession}
@@ -413,6 +415,8 @@ export default function App() {
           />
         )}
       </main>
+
+      <OfflineIndicator />
 
       {/* Mobile Bottom Tab Bar (56px height; 52px + 56px = 108px <= 15% of 844px) */}
       <nav

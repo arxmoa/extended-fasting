@@ -4,6 +4,7 @@ import {
   BookOpen,
   CheckCircle2,
   Download,
+  ExternalLink,
   KeyRound,
   RefreshCw,
   ShieldCheck,
@@ -21,6 +22,7 @@ import {
 } from '../lib/ghSync';
 import { toKstDate, toKstYearMonth, triggerJsonDownload } from '../lib/pidasBridge';
 import type { FastSession, GhSyncConfig, GhSyncResult } from '../lib/types';
+import { PWAInstallCard } from './PWAInstallUI';
 
 interface SyncGuideViewProps {
   sessions: FastSession[];
@@ -265,6 +267,26 @@ export function SyncGuideView({
               PC↔모바일 간 진행 중 타이머·전해질·체크인 로그를 단일 전용 Private GitHub 저장소로
               동기화합니다. 완료 결과는 <span className="font-mono">1-A</span>로 P-IDAS 원장에 반입하세요.
             </p>
+            <div className="flex flex-wrap items-center gap-2 pt-2">
+              <a
+                href="https://github.com/new?name=extended-fasting-sync&visibility=private&auto_init=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1E4D3B] bg-[#EEF4F0] px-3 py-1.5 text-xs font-semibold text-[#14372A] transition-colors hover:bg-[#E1ECE5]"
+              >
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>전용 Private 저장소 만들기</span>
+              </a>
+              <a
+                href="https://github.com/settings/personal-access-tokens/new"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D4DBD6] bg-white px-3 py-1.5 text-xs font-medium text-[#1C241F] transition-colors hover:bg-[#F5F7F5]"
+              >
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Fine-grained PAT 발급하기</span>
+              </a>
+            </div>
           </div>
 
           <form onSubmit={handleSaveTokenAndConfig} className="mt-5 space-y-4">
@@ -289,7 +311,7 @@ export function SyncGuideView({
                 <input
                   id="gh-repo"
                   type="text"
-                  placeholder="예: fasting-sync-private"
+                  placeholder="예: extended-fasting-sync"
                   value={repo}
                   onChange={(e) => setRepo(e.target.value)}
                   className="min-h-[44px] w-full rounded-lg border border-[#D4DBD6] px-3 py-2 text-sm focus:border-[#1E4D3B] focus:outline-none"
@@ -466,6 +488,9 @@ export function SyncGuideView({
               </p>
             )}
           </div>
+
+          {/* Persistent In-App PWA Install Card */}
+          <PWAInstallCard />
         </section>
 
         {/* Right: Dan-gal Fasting Community Safety Guide */}
