@@ -1,0 +1,6 @@
+{
+  "name": "장기 단식 트래커",
+  "description": "단식 마이너 갤러리 안전 가이드 기반 물단식·전해질·보식 관리 및 P-IDAS pidas-bridge/v1(1-A/1-B) 연동 미니앱",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
